@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Part II — Case study: Jitter Under Load</title>
+  <desc id="desc">Minimalist diagram showing how compressed CAN FD bursts erode CPU timing slack, styled for light mode with dark mode adaptation.</desc>
+
+  <defs>
+    
+    <linearGradient id="top-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="50%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCFBF8" />
+      <stop offset="100%" stop-color="#F6F4EE" />
+    </linearGradient>
+    <pattern id="dots-light" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#A8A29E" fill-opacity="0.32" />
+    </pattern>
+
+    
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#172033" />
+    </linearGradient>
+    <pattern id="dots-dark" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#475569" fill-opacity="0.35" />
+    </pattern>
+
+    
+    <marker id="arr-blue-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284C7" />
+    </marker>
+    <marker id="arr-green-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+
+    
+    <marker id="arr-blue-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arr-green-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34D399" />
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Default: Soft Light Mode */
+    .canvas-bg { fill: url(#bg-light); }
+    .canvas-dots { fill: url(#dots-light); }
+    .kicker { fill: #78716C; }
+    .title-text { fill: #1C1917; }
+    .subtitle-text { fill: #57534E; }
+    .footer-text { fill: #78716C; }
+
+    .card-blue { fill: #FFFFFF; stroke: #CBD5E1; }
+    .card-red { fill: #FFFFFF; stroke: #E7D5D8; }
+    .card-green { fill: #FFFFFF; stroke: #D1DDD6; }
+
+    .card-title { fill: #1C1917; }
+    .card-caption { fill: #78716C; }
+    .sub-blue { fill: #0369A1; }
+    .sub-red { fill: #BE123C; }
+    .sub-green { fill: #047857; }
+
+    .bar-blue-1 { fill: #7DD3FC; }
+    .bar-blue-2 { fill: #38BDF8; }
+    .bar-blue-3 { fill: #0284C7; }
+    .gap-dash { stroke: #D6D3D1; }
+
+    .jitter-base { stroke: #E7E5E4; }
+    .jitter-box-b { fill: #F0F9FF; stroke: #0284C7; }
+    .jitter-line-b { stroke: #0284C7; }
+    .jitter-tail { stroke: #FDA4AF; }
+    .jitter-box-r { fill: #FFF1F2; stroke: #E11D48; }
+    .jitter-dot-1 { fill: #FB7185; }
+    .jitter-dot-2 { fill: #E11D48; }
+    .jitter-dot-3 { fill: #9F1239; }
+    .pulse-wave { stroke: #E11D48; }
+
+    .track-bg { fill: #F5F5F4; }
+    .slack-ok { fill: #10B981; }
+    .slack-cut { fill: #34D399; }
+    .slack-loss { fill: #FDA4AF; }
+
+    .conn-blue { stroke: #0284C7; marker-end: url(#arr-blue-l); }
+    .conn-green { stroke: #059669; marker-end: url(#arr-green-l); }
+
+    /* Dark Mode Overrides */
+    @media (prefers-color-scheme: dark) {
+      .canvas-bg { fill: url(#bg-dark); }
+      .canvas-dots { fill: url(#dots-dark); }
+      .kicker { fill: #94A3B8; }
+      .title-text { fill: #F8FAFC; }
+      .subtitle-text { fill: #94A3B8; }
+      .footer-text { fill: #94A3B8; }
+
+      .card-blue { fill: #172236; stroke: #2B4C73; }
+      .card-red { fill: #1E1A24; stroke: #6B3644; }
+      .card-green { fill: #142623; stroke: #25594B; }
+
+      .card-title { fill: #F1F5F9; }
+      .card-caption { fill: #94A3B8; }
+      .sub-blue { fill: #38BDF8; }
+      .sub-red { fill: #FDA4AF; }
+      .sub-green { fill: #34D399; }
+
+      .bar-blue-1 { fill: #2563EB; }
+      .bar-blue-2 { fill: #0EA5E9; }
+      .bar-blue-3 { fill: #38BDF8; }
+      .gap-dash { stroke: #475569; }
+
+      .jitter-base { stroke: #334155; }
+      .jitter-box-b { fill: #1D4ED8; fill-opacity: 0.25; stroke: #38BDF8; }
+      .jitter-line-b { stroke: #38BDF8; }
+      .jitter-tail { stroke: #F87171; }
+      .jitter-box-r { fill: #BE123C; fill-opacity: 0.25; stroke: #F87171; }
+      .jitter-dot-1 { fill: #FCA5A5; }
+      .jitter-dot-2 { fill: #F87171; }
+      .jitter-dot-3 { fill: #EF4444; }
+      .pulse-wave { stroke: #F87171; }
+
+      .track-bg { fill: #0F172A; }
+      .slack-ok { fill: #10B981; }
+      .slack-cut { fill: #34D399; }
+      .slack-loss { fill: #F87171; }
+
+      .conn-blue { stroke: #38BDF8; marker-end: url(#arr-blue-d); }
+      .conn-green { stroke: #34D399; marker-end: url(#arr-green-d); }
+    }
+  </style>
+
+  
+  <rect width="1200" height="630" class="canvas-bg" />
+  <rect width="1200" height="630" class="canvas-dots" />
+  <rect width="1200" height="3.5" fill="url(#top-line)" />
+
+  
+  <g transform="translate(80, 68)">
+    <text x="0" y="0" class="mono kicker" font-size="11.5" font-weight="600" letter-spacing="2.2">
+      TAKT RESEARCH LAB  ·  PART II
+    </text>
+    <text x="0" y="44" class="sans title-text" font-size="38" font-weight="700" letter-spacing="-0.8">
+      Case study: Jitter Under Load
+    </text>
+    <text x="0" y="76" class="sans subtitle-text" font-size="16" font-weight="400">
+      Software ISR timing margins from 500K to 1M/8M CAN FD
+    </text>
+  </g>
+
+  
+  <g transform="translate(80, 208)">
+    <rect x="0" y="0" width="300" height="310" rx="14" stroke-width="1.2" class="card-blue" />
+    <text x="28" y="42" class="sans card-title" font-size="19" font-weight="600">CAN / CAN FD Bus</text>
+    <text x="28" y="66" class="mono sub-blue" font-size="12.5">500K → 1M/8M</text>
+
+    <g transform="translate(28, 114)">
+      <rect x="0" y="0" width="104" height="12" rx="6" class="bar-blue-1" />
+      <line x1="112" y1="6" x2="156" y2="6" stroke-width="1.5" stroke-dasharray="3,3" class="gap-dash" />
+      <rect x="164" y="0" width="80" height="12" rx="6" class="bar-blue-1" />
+
+      <rect x="0" y="38" width="56" height="12" rx="6" class="bar-blue-2" />
+      <line x1="62" y1="44" x2="84" y2="44" stroke-width="1.5" stroke-dasharray="2,2" class="gap-dash" />
+      <rect x="90" y="38" width="56" height="12" rx="6" class="bar-blue-2" />
+      <line x1="152" y1="44" x2="174" y2="44" stroke-width="1.5" stroke-dasharray="2,2" class="gap-dash" />
+      <rect x="180" y="38" width="64" height="12" rx="6" class="bar-blue-2" />
+
+      <rect x="0" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
+      <rect x="42" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
+      <rect x="84" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
+      <rect x="126" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
+      <rect x="168" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
+      <rect x="210" y="76" width="34" height="12" rx="4" class="bar-blue-3" />
+    </g>
+
+    <text x="28" y="274" class="sans card-caption" font-size="13">Compressed frame spacing</text>
+  </g>
+
+  
+  <line x1="380" y1="363" x2="442" y2="363" stroke-width="1.6" class="conn-blue" />
+
+  
+  <g transform="translate(450, 194)">
+    <rect x="0" y="0" width="300" height="338" rx="14" stroke-width="1.2" class="card-red" />
+    <text x="28" y="42" class="sans card-title" font-size="19" font-weight="600">Per-Frame RX ISR</text>
+    <text x="28" y="66" class="mono sub-red" font-size="12.5">Shared Core Contention</text>
+
+    <g transform="translate(28, 118)">
+      <line x1="0" y1="34" x2="244" y2="34" stroke-width="1.5" class="jitter-base" />
+      <rect x="12" y="22" width="46" height="24" rx="5" stroke-width="1.3" class="jitter-box-b" />
+      <line x1="35" y1="16" x2="35" y2="52" stroke-width="1.8" class="jitter-line-b" />
+
+      <line x1="58" y1="34" x2="228" y2="34" stroke-width="1.8" stroke-dasharray="4,3" class="jitter-tail" />
+      <rect x="86" y="25" width="64" height="18" rx="4" stroke-width="1.3" class="jitter-box-r" />
+      <circle cx="150" cy="34" r="4.5" class="jitter-dot-1" />
+      <circle cx="194" cy="34" r="4" class="jitter-dot-2" />
+      <circle cx="228" cy="34" r="3.5" class="jitter-dot-3" />
+
+      <polyline points="0,98 32,98 32,76 54,76 54,98 86,98 86,76 116,76 116,98 144,98 144,76 184,76 184,98 244,98" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="pulse-wave" />
+    </g>
+
+    <text x="28" y="302" class="sans card-caption" font-size="13">Dispatch shifts &amp; tail jitter</text>
+  </g>
+
+  
+  <line x1="750" y1="363" x2="812" y2="363" stroke-width="1.6" class="conn-green" />
+
+  
+  <g transform="translate(820, 208)">
+    <rect x="0" y="0" width="300" height="310" rx="14" stroke-width="1.2" class="card-green" />
+    <text x="28" y="42" class="sans card-title" font-size="19" font-weight="600">ISO 26262 FFI</text>
+    <text x="28" y="66" class="mono sub-green" font-size="12.5">Timing Margin</text>
+
+    <g transform="translate(28, 122)">
+      <rect x="0" y="0" width="244" height="14" rx="7" class="track-bg" />
+      <rect x="0" y="0" width="206" height="14" rx="7" class="slack-ok" />
+
+      <rect x="0" y="48" width="244" height="14" rx="7" class="track-bg" />
+      <rect x="0" y="48" width="118" height="14" rx="7" class="slack-cut" />
+      <rect x="118" y="48" width="92" height="14" rx="4" class="slack-loss" />
+    </g>
+
+    <text x="28" y="274" class="sans card-caption" font-size="13">Eroded execution slack</text>
+  </g>
+
+  
+  <text x="80" y="592" class="mono footer-text" font-size="11.5" letter-spacing="0.5">
+    AURIX™ TC4Dx  ·  N = 1,000 BURST FRAMES
+  </text>
+  <text x="1120" y="592" text-anchor="end" class="mono footer-text" font-size="11.5" letter-spacing="0.5">
+    taktlab.io
+  </text>
+</svg>
