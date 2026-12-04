@@ -54,10 +54,14 @@ To capture statistical jitter rather than a single snapshot, the next section me
 
 Each bitrate profile was evaluated under sustained back-to-back burst traffic (N = 1,000 frames per profile across Classic 500K, FD 500K/2M, FD 500K/5M, FD 500K/8M, and FD 1M/8M) on the **AURIX™ TC4Dx** target. Waveforms on `CAN_RXD` and `ISR_GPIO` were captured at 200 MS/s (5 ns sample step) using a 200 MHz logic analyzer, exported to CSV, and parsed into frame duration (`SOF→EOF`), post-frame dispatch (`EOF→ISR`), and handler width (`ISR_pulse`) to evaluate p50, p95, p99, and max behavior across each contiguous frame-to-ISR cycle (`SOF→EOF` + `EOF→ISR` + `ISR_pulse`):
 
-| Panel | Metric | Ratio | FFI & Timing Takeaway |
+<div class="table-scroll">
+
+| Panel | Metric | Formula | Timing Impact |
 | :--- | :--- | :--- | :--- |
-| **A** | **ISR Execution Share** | `ISR_pulse` / cycle | Fraction of each back-to-back slot spent inside the ISR (p50, p95, p99); grows as frames compress, narrowing slack for co-resident tasks. |
-| **B** | **Dispatch-to-Frame Ratio** | `EOF→ISR` / `SOF→EOF` | Interrupt dispatch latency relative to wire frame length; rises as faster data phases shorten `SOF→EOF`. |
+| **A** | **ISR Share** | `ISR_pulse` / cycle | Share of slot in ISR (p50–p99); rises as frames shrink. |
+| **B** | **Dispatch Ratio** | `EOF→ISR` / `SOF→EOF` | Dispatch delay vs. frame length; rises with faster phases. |
+
+</div>
 
 {{< svg_embed src="zero_idle_burst_timing.svg" alt="Zero-Idle Burst Timing: ISR CPU Share & Dispatch Ratio" >}}
 

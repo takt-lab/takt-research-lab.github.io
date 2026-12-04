@@ -1,0 +1,44 @@
+.post-content .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1rem 0;
+}
+
+.post-content .table-scroll table {
+  min-width: 560px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.post-content .table-scroll th,
+.post-content .table-scroll td {
+  vertical-align: top;
+}
+
+.post-content .table-scroll th:nth-child(1),
+.post-content .table-scroll td:nth-child(1),
+.post-content .table-scroll th:nth-child(2),
+.post-content .table-scroll td:nth-child(2),
+.post-content .table-scroll th:nth-child(3),
+.post-content .table-scroll td:nth-child(3) {
+  white-space: nowrap;
+}
+
+.post-content .table-scroll th:nth-child(4),
+.post-content .table-scroll td:nth-child(4) {
+  min-width: 240px;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 600px) {
+  .post-content .table-scroll table {
+    font-size: 0.85rem;
+  }
+
+  .post-content .table-scroll th,
+  .post-content .table-scroll td {
+    padding: 0.5rem 0.65rem;
+  }
+}
