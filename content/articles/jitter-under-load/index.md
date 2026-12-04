@@ -67,12 +67,12 @@ Each bitrate profile was evaluated under sustained back-to-back burst traffic (N
 
 ---
 
-### Why Software-Centric Bus Handling Violates Freedom from Interference
+### Why Software-Centric Bus Handling Threatens Freedom from Interference
 
 Increasing bit rates from `500K/500K` up to `1M/8M` without hardware offload compresses frame intervals and leaves software-centric receive interrupt handling exposed to timing interference on a shared processor:
 
 - **Higher interrupt rate compounds CPU jitter and bus contention:** Faster bit rates shorten frame durations and pack back-to-back frames closer together, increasing RX ISR invocation frequency. More frequent interrupts heighten contention on shared buses, interconnects, and memory paths while adding tail-chaining, preemption, and tail-latency jitter to concurrent workloads.
-- **Load-dependent dispatch shifts expose shared-resource coupling:** Changing the nominal bit rate (such as `1M` versus `500K`) shifts `EOF→ISR` dispatch timing—including dropping it by nearly half under burst conditions—rather than producing a fixed, isolated cost. Fixing the nominal bit rate sets a static wire rate, not a static CPU or bus load: even at a single fixed profile, burst arrivals and shared-core arbitration still couple external bus activity to co-resident tasks. When timing shifts or compressed execution slack spill into co-resident real-time tasks, they directly threaten ISO 26262 Freedom from Interference unless receive handling is offloaded from the core.
+- **Load-dependent dispatch shifts expose shared-resource coupling:** Changing the nominal bit rate (such as `1M` versus `500K`) shifts `EOF→ISR` dispatch timing—including dropping it by nearly half under burst conditions, an open empirical question beyond static datasheet specs—rather than producing a fixed, isolated cost. Fixing the nominal bit rate sets a static wire rate, not a static CPU or bus load: even at a single fixed profile, burst arrivals and shared-core arbitration still couple external bus activity to co-resident tasks. When timing shifts or compressed execution slack spill into co-resident real-time tasks, they directly threaten ISO 26262 Freedom from Interference unless receive handling is offloaded from the core. Because hardware offloading is the target architecture, the remainder of this study focuses on removing per-frame CPU intervention from the receive path.
 
 ---
 
