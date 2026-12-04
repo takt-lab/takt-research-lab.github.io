@@ -67,12 +67,12 @@ Each bitrate profile was evaluated under sustained back-to-back burst traffic (N
 
 ---
 
-## Why Software-Centric Bus Handling Violates Freedom from Interference
+### Why Software-Centric Bus Handling Violates Freedom from Interference
 
-As bit rates increase from 500K/500K up to 1M/8M without hardware offload, software-centric receive interrupt handling undermines deterministic timing and ISO 26262 Freedom from Interference (FFI) on the shared processor:
+Increasing bit rates from `500K/500K` up to `1M/8M` without hardware offload compresses frame intervals and leaves software-centric receive interrupt handling exposed to timing interference on a shared processor:
 
-- **Higher interrupt rate compounds CPU jitter and bus contention:** Faster bit rates compress frame durations and pack back-to-back frames closer together, increasing ISR invocation frequency. More frequent interrupts heighten contention on shared buses, interconnects, and memory paths while adding tail-chaining and preemption jitter to concurrent workloads.
-- **Unpredictable dispatch shifts across nominal rates:** Moving to a faster nominal bit rate such as 1M versus 500K alters bus and interrupt timing—such as cutting `EOF→ISR` dispatch latency nearly in half under higher-rate burst conditions—rather than behaving as a fixed, isolated cost. Because a software CAN ISR handler couples wire-rate timing directly to CPU execution and shared resource arbitration, those timing shifts can spill into co-resident real-time tasks—a direct violation of Freedom from Interference.
+- **Higher interrupt rate compounds CPU jitter and bus contention:** Faster bit rates shorten frame durations and pack back-to-back frames closer together, increasing RX ISR invocation frequency. More frequent interrupts heighten contention on shared buses, interconnects, and memory paths while adding tail-chaining, preemption, and tail-latency jitter to concurrent workloads.
+- **Load-dependent dispatch shifts expose shared-resource coupling:** Changing the nominal bit rate (such as `1M` versus `500K`) shifts `EOF→ISR` dispatch timing—including dropping it by nearly half under burst conditions—rather than producing a fixed, isolated cost. Fixing the nominal bit rate sets a static wire rate, not a static CPU or bus load: even at a single fixed profile, burst arrivals and shared-core arbitration still couple external bus activity to co-resident tasks. When timing shifts or compressed execution slack spill into co-resident real-time tasks, they directly threaten ISO 26262 Freedom from Interference unless receive handling is offloaded from the core.
 
 ---
 
