@@ -58,10 +58,13 @@ Each bitrate profile was evaluated under sustained back-to-back burst traffic (N
 
 | Panel | Metric | Formula | Timing Impact |
 | :--- | :--- | :--- | :--- |
-| **A** | **ISR Share** | `ISR_pulse` / cycle | Share of slot in ISR (p50–p99); rises as frames shrink. |
-| **B** | **Dispatch Ratio** | `EOF→ISR` / `SOF→EOF` | Dispatch delay vs. frame length; rises with faster phases. |
-
+| **A** | **ISR Share** | `ISR_pulse` / `cycle` | Share of slot in ISR (p50–p99); rises as frames shrink. |
+| **B** | **Dispatch Ratio\*** | `EOF→ISR` / `SOF→EOF` | Dispatch delay vs. frame length; rises with faster phases, except shrinking at `1M` nominal rate. |
 </div>
+
+**\* 1M nominal-rate exception:**  `EOF→ISR` / `SOF→EOF` shrinks at `1M` nominal rate under burst conditions rather than following the upward trend seen across other phases.
+
+
 
 {{< svg_embed src="zero_idle_burst_timing.svg" alt="Zero-Idle Burst Timing: ISR CPU Share & Dispatch Ratio" >}}
 
