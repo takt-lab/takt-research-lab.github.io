@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Zero-CPU CAN / CAN FD: Hardware Offload &amp; Bus Security</title>
+  <desc id="desc">Takt Research Lab Part III cover graphic showing CAN and CAN FD hardware offload via CRE and DRE with in-path IDMU telemetry on AURIX TC4Dx.</desc>
+
+  <defs>
+
+    <linearGradient id="topSpectrum" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="45%" stop-color="#8B5CF6" />
+      <stop offset="72%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+
+    <pattern id="dotMatrix" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#94A3B8" fill-opacity="0.14" />
+    </pattern>
+
+
+    <linearGradient id="bgSlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0B1120" />
+    </linearGradient>
+
+    <linearGradient id="bluePanel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17253B" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.92" />
+    </linearGradient>
+
+    <linearGradient id="cyanPanel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#132A3E" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0D192B" stop-opacity="0.92" />
+    </linearGradient>
+
+    <linearGradient id="emeraldPanel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#102C26" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0B1B19" stop-opacity="0.92" />
+    </linearGradient>
+
+
+    <linearGradient id="busToCre" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+
+    <linearGradient id="creToDre" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+
+    <linearGradient id="creToIdmu" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+
+  <rect x="0" y="0" width="1200" height="630" rx="18" fill="url(#bgSlate)" stroke="#1E293B" stroke-width="1.5" />
+  <rect x="0" y="0" width="1200" height="630" rx="18" fill="url(#dotMatrix)" />
+
+
+  <path d="M 18 1.5 L 1182 1.5" stroke="url(#topSpectrum)" stroke-width="4" stroke-linecap="round" />
+
+
+  <text x="72" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#94A3B8" letter-spacing="2.4">TAKT RESEARCH LAB  ·  PART III</text>
+  <text x="72" y="122" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Inter, sans-serif" font-size="40" font-weight="700" fill="#F8FAFC" letter-spacing="-0.6">Zero-CPU CAN / CAN FD: Hardware Offload &amp; Bus Security</text>
+  <text x="72" y="160" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Inter, sans-serif" font-size="19" font-weight="400" fill="#94A3B8">Deterministic Routing (CRE/DRE) and Hardware Telemetry (IDMU)</text>
+
+
+  <g transform="translate(72, 224)">
+    <rect width="265" height="296" rx="16" fill="url(#bluePanel)" stroke="#1E3A5F" stroke-width="1.5" />
+    <text x="26" y="42" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Inter, sans-serif" font-size="19" font-weight="700" fill="#F8FAFC">CAN / CAN FD Bus</text>
+    <text x="26" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#38BDF8">500K → 1M/8M</text>
+
+
+    <g filter="url(#glow)">
+      <path d="M 26 146 L 48 146 L 48 122 L 78 122 L 78 146 L 96 146 L 96 122 L 110 122 L 110 146 L 122 146 L 122 122 L 134 122 L 134 146 L 146 146 L 146 122 L 160 122 L 160 146 L 178 146 L 178 122 L 204 122 L 204 146 L 238 146" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+      <rect x="26" y="176" width="52" height="9" rx="4.5" fill="#2563EB" />
+      <rect x="86" y="176" width="38" height="9" rx="4.5" fill="#0EA5E9" />
+      <rect x="132" y="176" width="32" height="9" rx="4.5" fill="#38BDF8" />
+      <rect x="172" y="176" width="32" height="9" rx="4.5" fill="#38BDF8" />
+      <rect x="212" y="176" width="26" height="9" rx="4.5" fill="#22D3EE" />
+    </g>
+
+    <text x="26" y="266" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Inter, sans-serif" font-size="13.5" fill="#94A3B8">Wire-rate frame ingress</text>
+  </g>
+
+
+  <g filter="url(#glow)">
+    <line x1="343" y1="304" x2="404" y2="304" stroke="url(#busToCre)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 398 299 L 406 304 L 398 309" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+
+  <g transform="translate(412, 224)">
+    <rect width="340" height="142" rx="16" fill="url(#cyanPanel)" stroke="#164E63" stroke-width="1.5" />
+    <circle cx="28" cy="36" r="4.5" fill="#22D3EE" filter="url(#glow)" />
+    <text x="44" y="42" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Inter, sans-serif" font-size="19" font-weight="700" fill="#F8FAFC">CRE</text>
+    <text x="28" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#22D3EE">CAN Routing Engine</text>
+
+
+    <line x1="28" y1="98" x2="312" y2="98" stroke="#0EA5E9" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+    <line x1="28" y1="114" x2="275" y2="114" stroke="#22D3EE" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="275" cy="114" r="3.5" fill="#22D3EE" filter="url(#glow)" />
+  </g>
+
+
+  <g filter="url(#glow)">
+    <line x1="568" y1="371" x2="568" y2="407" stroke="url(#creToIdmu)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 563 401 L 568 409 L 573 401" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <line x1="596" y1="371" x2="596" y2="407" stroke="url(#creToIdmu)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 591 377 L 596 369 L 601 377" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+
+  <g transform="translate(412, 414)">
+    <rect width="340" height="106" rx="16" fill="url(#emeraldPanel)" stroke="#14532D" stroke-width="1.5" />
+    <circle cx="28" cy="34" r="4.5" fill="#34D399" filter="url(#glow)" />
+    <text x="44" y="40" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Inter, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">IDMU</text>
+    <text x="108" y="40" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#34D399">In-Path Telemetry</text>
+
+
+    <path d="M 28 74 L 96 74 L 108 58 L 122 88 L 136 64 L 148 74 L 312 74" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+  </g>
+
+
+  <g filter="url(#glow)">
+    <line x1="758" y1="294" x2="820" y2="294" stroke="url(#creToDre)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 814 289 L 822 294 L 814 299" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <line x1="758" y1="318" x2="820" y2="318" stroke="url(#creToDre)" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 764 313 L 756 318 L 764 323" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+
+  <g transform="translate(828, 224)">
+    <rect width="300" height="296" rx="16" fill="url(#emeraldPanel)" stroke="#14532D" stroke-width="1.5" />
+    <circle cx="28" cy="36" r="4.5" fill="#34D399" filter="url(#glow)" />
+    <text x="44" y="42" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Inter, sans-serif" font-size="19" font-weight="700" fill="#F8FAFC">DRE</text>
+    <text x="28" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#34D399">Data Routing Engine</text>
+
+
+    <g filter="url(#glow)">
+      <circle cx="38" cy="148" r="5" fill="#34D399" />
+      <path d="M 43 148 C 110 148, 145 108, 266 108" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M 43 148 L 266 148" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 43 148 C 110 148, 145 188, 266 188" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" />
+      <circle cx="266" cy="108" r="4" fill="#34D399" />
+      <circle cx="266" cy="148" r="4" fill="#10B981" />
+      <circle cx="266" cy="188" r="4" fill="#059669" />
+    </g>
+
+    <text x="28" y="266" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Inter, sans-serif" font-size="13.5" fill="#94A3B8">Zero-CPU memory &amp; bus offload</text>
+  </g>
+
+
+  <text x="72" y="582" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#94A3B8" letter-spacing="1.8">AURIX™ TC4Dx  ·  ZERO-CPU HARDWARE OFFLOAD</text>
+  <text x="1128" y="582" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#94A3B8" letter-spacing="1.2">taktlab.io</text>
+</svg>

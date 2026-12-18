@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="arch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 660" width="100%" height="100%"
+     style="background:#070B12;font-family:ui-monospace, 'Liberation Mono', 'DejaVu Sans Mono', Consolas, monospace;">
+  <defs>
+    <radialGradient id="bgGlow" cx="52%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#111E33" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#090F1A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#070B12" stop-opacity="1"/>
+    </radialGradient>
+
+    <linearGradient id="creGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13263B"/>
+      <stop offset="100%" stop-color="#0C1726"/>
+    </linearGradient>
+    <linearGradient id="dreGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11253E"/>
+      <stop offset="100%" stop-color="#0B1525"/>
+    </linearGradient>
+    <linearGradient id="ramGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#112B2A"/>
+      <stop offset="100%" stop-color="#0B191C"/>
+    </linearGradient>
+    <linearGradient id="idmuGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#241529"/>
+      <stop offset="100%" stop-color="#141021"/>
+    </linearGradient>
+
+    <linearGradient id="uniAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="uniCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <filter id="glowMint" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowCoral" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#02050A" flood-opacity="0.7"/>
+    </filter>
+
+    <pattern id="gridDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#1E3352" fill-opacity="0.45"/>
+    </pattern>
+
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7DD3FC"/>
+    </marker>
+    <marker id="arrMint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#22E5A0"/>
+    </marker>
+  </defs>
+
+  <rect width="1460" height="660" fill="url(#bgGlow)"/>
+  <rect x="24" y="64" width="1412" height="532" rx="14" fill="url(#gridDots)" stroke="#192C46" stroke-width="1"/>
+
+  <text x="36" y="42" fill="#E8F1FD" font-size="13.5" letter-spacing="2.2" font-weight="700">
+    AURIX&#8482; TC4Dx &#183; CRE / DRE DUAL-UNICAST &amp; IN-PATH IDMU ARCHITECTURE
+  </text>
+  <rect x="1186" y="22" width="250" height="28" rx="6" fill="#0E1A2B" stroke="#243B59" stroke-width="1"/>
+  <circle cx="1203" cy="36" r="4.5" fill="#22E5A0" filter="url(#glowMint)"/>
+  <text x="1216" y="40" fill="#CBE1F5" font-size="11">Zero-ISR &#183; Non-Cacheable RAM</text>
+
+  <!-- Filter & Host Buffer Ingress (shared RHBUF 0) -->
+  <g filter="url(#softShadow)">
+    <rect x="52" y="138" width="232" height="106" rx="12" fill="#0D1726" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="72" y="170" fill="#FBBF24" font-size="13.5" font-weight="700">CAN filter 0 &#183; ID 0x5</text>
+    <text x="72" y="196" fill="#CBD5E1" font-size="11.5">~5 ms &#183; 5x burst</text>
+    <text x="72" y="220" fill="#64748B" font-size="10.5">CRE RHBUF 0 (F0)</text>
+
+    <rect x="52" y="392" width="232" height="106" rx="12" fill="#0D1726" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="72" y="424" fill="#7DD3FC" font-size="13.5" font-weight="700">CAN filter 1 &#183; ID 0x10</text>
+    <text x="72" y="450" fill="#CBD5E1" font-size="11.5">~10 ms periodic</text>
+    <text x="72" y="474" fill="#64748B" font-size="10.5">CRE RHBUF 0 (F1)</text>
+  </g>
+
+  <path d="M 284 191 L 348 191 L 348 250 L 382 250" fill="none" stroke="#FBBF24" stroke-width="2.4" marker-end="url(#arrAmber)"/>
+  <circle cx="316" cy="191" r="3.8" fill="#FBBF24" filter="url(#glowCoral)"/>
+
+  <path d="M 284 445 L 348 445 L 348 386 L 382 386" fill="none" stroke="#7DD3FC" stroke-width="2.4" marker-end="url(#arrCyan)"/>
+  <circle cx="316" cy="445" r="3.8" fill="#7DD3FC"/>
+
+  <!-- CRE with embedded IDMU -->
+  <g filter="url(#softShadow)">
+    <rect x="386" y="106" width="326" height="424" rx="16" fill="url(#creGrad)" stroke="#22E5A0" stroke-width="1.8"/>
+    <rect x="386" y="106" width="326" height="424" rx="16" fill="none" stroke="#22E5A0" stroke-opacity="0.22" stroke-width="7" filter="url(#glowMint)"/>
+
+    <text x="410" y="140" fill="#22E5A0" font-size="16" font-weight="700">CRE</text>
+    <text x="456" y="140" fill="#9BB0CC" font-size="11.5">CAN Routing Engine</text>
+    <line x1="410" y1="154" x2="688" y2="154" stroke="#223B58" stroke-width="1"/>
+
+    <text x="410" y="179" fill="#E2ECFA" font-size="11.5">&#8226; RHBUF 0 routing trigger</text>
+    <text x="410" y="201" fill="#E2ECFA" font-size="11.5">&#8226; Dual unicast routing table</text>
+    <text x="410" y="223" fill="#E2ECFA" font-size="11.5">&#8226; IDMU activation</text>
+
+    <rect x="408" y="242" width="282" height="264" rx="12" fill="url(#idmuGrad)" stroke="#FF758F" stroke-width="1.5"/>
+    <circle cx="428" cy="268" r="4.5" fill="#FF758F" filter="url(#glowCoral)"/>
+    <text x="441" y="273" fill="#FF758F" font-size="14" font-weight="700">IDMU</text>
+    <text x="441" y="291" fill="#9BB0CC" font-size="10.5">Intrusion Detection Measurement Unit</text>
+    <text x="424" y="315" fill="#CBD5E1" font-size="11">100 kHz (10 &#181;s/tick)</text>
+
+    <rect x="424" y="334" width="250" height="36" rx="7" fill="#0B121E" stroke="#36243A"/>
+    <text x="436" y="356" fill="#FBBF24" font-size="11">IAM: 0x5 / 0x10 cadence</text>
+
+    <rect x="424" y="380" width="250" height="36" rx="7" fill="#0B121E" stroke="#36243A"/>
+    <text x="436" y="402" fill="#7DD3FC" font-size="11">&#916;FR: frame deltas</text>
+
+    <rect x="424" y="426" width="250" height="36" rx="7" fill="#0B121E" stroke="#36243A"/>
+    <text x="436" y="448" fill="#22E5A0" font-size="11">&#916;TP: throughput deltas</text>
+  </g>
+
+  <!-- Two Unicast Lanes: CRE -> DRE -->
+  <rect x="742" y="192" width="166" height="24" rx="5" fill="#1B160C" stroke="#F59E0B" stroke-opacity="0.6"/>
+  <text x="825" y="208" text-anchor="middle" fill="#FBBF24" font-size="10.5" font-weight="700">UNICAST #1 &#183; F0 (0x5)</text>
+  <path d="M 712 226 L 934 226" fill="none" stroke="url(#uniAmber)" stroke-width="3.2" marker-end="url(#arrAmber)"/>
+
+  <rect x="742" y="382" width="166" height="24" rx="5" fill="#0C1B29" stroke="#38BDF8" stroke-opacity="0.6"/>
+  <text x="825" y="398" text-anchor="middle" fill="#7DD3FC" font-size="10.5" font-weight="700">UNICAST #2 &#183; F1 (0x10)</text>
+  <path d="M 712 416 L 934 416" fill="none" stroke="url(#uniCyan)" stroke-width="3.2" marker-end="url(#arrCyan)"/>
+
+  <!-- DRE -->
+  <g filter="url(#softShadow)">
+    <rect x="938" y="156" width="216" height="316" rx="16" fill="url(#dreGrad)" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="960" y="192" fill="#7DD3FC" font-size="16" font-weight="700">DRE</text>
+    <text x="1004" y="192" fill="#9BB0CC" font-size="11.5">Data Routing Engine</text>
+    <line x1="960" y1="208" x2="1132" y2="208" stroke="#223B58" stroke-width="1"/>
+
+    <text x="960" y="242" fill="#E2ECFA" font-size="11.5">&#8226; Dual unicast ingress</text>
+    <text x="960" y="272" fill="#E2ECFA" font-size="11.5">&#8226; DMA descriptor handoff</text>
+
+    <rect x="960" y="316" width="172" height="122" rx="10" fill="#0A1320" stroke="#1E3652"/>
+    <text x="976" y="346" fill="#94A3B8" font-size="10.5" font-weight="700" letter-spacing="0.8">BOUNDARY</text>
+    <line x1="976" y1="358" x2="1116" y2="358" stroke="#1A2C44" stroke-width="1"/>
+    <text x="976" y="388" fill="#CBD5E1" font-size="11">Autonomous DMA egress</text>
+    <text x="976" y="416" fill="#22E5A0" font-size="11">FFI preserved</text>
+  </g>
+
+  <!-- DRE -> Non-Cacheable RAM -->
+  <path d="M 1154 314 L 1218 314" fill="none" stroke="#22E5A0" stroke-width="3.2" filter="url(#glowMint)" marker-end="url(#arrMint)"/>
+  <text x="1186" y="300" text-anchor="middle" fill="#22E5A0" font-size="10.5" font-weight="700">DMA</text>
+
+  <!-- Non-Cacheable RAM -->
+  <g filter="url(#softShadow)">
+    <rect x="1222" y="196" width="194" height="236" rx="16" fill="url(#ramGrad)" stroke="#22E5A0" stroke-width="1.6"/>
+    <text x="1242" y="234" fill="#22E5A0" font-size="14.5" font-weight="700">Non-Cacheable</text>
+    <text x="1242" y="256" fill="#22E5A0" font-size="14.5" font-weight="700">RAM</text>
+    <line x1="1242" y1="274" x2="1396" y2="274" stroke="#1E4140" stroke-width="1"/>
+
+    <text x="1242" y="304" fill="#E2ECFA" font-size="11.5">&#8226; Coherent rings</text>
+    <text x="1242" y="328" fill="#E2ECFA" font-size="11.5">&#8226; No cache flush</text>
+    <text x="1242" y="352" fill="#E2ECFA" font-size="11.5">&#8226; Coalesced RTD ring drain</text>
+
+    <rect x="1242" y="374" width="154" height="40" rx="7" fill="#091619" stroke="#22E5A0" stroke-opacity="0.4"/>
+    <text x="1319" y="399" text-anchor="middle" fill="#CBE1F5" font-size="10.5">MPU-protected</text>
+  </g>
+
+  <text x="36" y="630" fill="#8EA2BE" font-size="11">
+    IDMU runs inline inside CRE (IAM burst threshold &lt;0x100 ticks); RHBUF 0 unicast streams (F0: 0x5, F1: 0x10) route CRE &#8594; DRE into non-cacheable RAM.
+  </text>
+</svg>
