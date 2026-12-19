@@ -44,7 +44,7 @@ cover:
 
 Offloading CAN/CAN FD receive and routing to the AURIX™ TC4Dx CRE and DRE eliminates CPU Rx interrupts, preserving deterministic latency and ISO 26262 Freedom from Interference (FFI). In parallel, the in-path IDMU records bus timing telemetry without waking the core, enforcing hardware-backed intrusion monitoring.
 
-## Architecture Overview: Decoupling Wire Traffic from Core Execution
+## Hardware Routing Pipeline
 
 Lifting ingress out of software ISRs breaks the shared-resource coupling seen in Part II. Hardware routing engines transfer frames autonomously past the CPU, while inline blocks record timestamps and intrusion telemetry without core intervention:
 
@@ -58,7 +58,7 @@ Lifting ingress out of software ISRs breaks the shared-resource coupling seen in
 
 </div>
 
-## Bench Test Architecture & Why IDMU Requires Hardware Offload
+## Inline IDMU & Bench Harness
 
 The bench setup validates the AURIX™ TC4Dx zero-ISR ingress path from two traffic profiles—**CAN filter 0** (`ID 0x5`, ~5 ms periodic with 5x bursts) and **CAN filter 1** (`ID 0x10`, ~10 ms periodic)—into a shared **CRE `RHBUF 0`** routing trigger, across dual unicast lanes (`F0` and `F1`) to **DRE**, and out via autonomous DMA egress into non-cacheable, MPU-protected RAM rings for coalesced {{< term tip="Real-Time Domain" >}}RTD{{< /term >}} drain.
 
