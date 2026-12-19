@@ -151,5 +151,34 @@
 
 {{ if or .Page.Params.math .Site.Params.math }}
 {{- partial "math.html" .}}
-{{ end }} 
+{{ end }}
 
+{{ if .IsPage }}
+<style>
+  .term-tip {
+    position: relative;
+    border-bottom: 1px dotted currentColor;
+    cursor: help;
+    text-decoration: none;
+  }
+  .term-tip:hover::after,
+  .term-tip:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    z-index: 9999;
+    width: max-content;
+    max-width: min(320px, 80vw);
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #111827;
+    color: #f9fafb;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.35;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    pointer-events: none;
+  }
+</style>
+{{ end }}

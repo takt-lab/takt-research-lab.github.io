@@ -7,8 +7,12 @@ keywords:
 - "CAN FD"
 - "CRE"
 - "DRE"
+- "DMA"
+- "MPU"
+- "RTD"
 - "IDMU"
 - "ZERO-CPU"
+- "BUS SECURITY"
 - "HARDWARE OFFLOAD"
 - "ISO 26262"
 about:
@@ -19,6 +23,7 @@ about:
 - "DRE"
 - "IDMU"
 - "ZERO-CPU"
+- "BUS SECURITY"
 - "HARDWARE OFFLOAD"
 mentions:
 - "AURIX TC4Dx"
@@ -33,7 +38,7 @@ cover:
   hiddenInSingle: true
 ---
 
-**Deterministic Routing (CRE/DRE) and Hardware Telemetry (IDMU)**
+**Deterministic Routing ({{< term tip="CAN Routing Engine" >}}CRE{{< /term >}}/{{< term tip="Data Routing Engine" >}}DRE{{< /term >}}) and Hardware Telemetry ({{< term tip="Intrusion Detection Measurement Unit" >}}IDMU{{< /term >}})**
 
 *By Takt Research Lab*
 
@@ -47,15 +52,15 @@ Lifting ingress out of software ISRs breaks the shared-resource coupling seen in
 
 | Hardware Block | Primary Role | Security & FFI Contribution |
 | :--- | :--- | :--- |
-| **CRE** | Acceptance filtering, `RHBUF 0` routing triggers, and unicast table dispatch | Absorbs wire-rate bursts before core exposure; anchors inline IDMU taps |
-| **DRE** | Dual-unicast ingress, descriptor-driven DMA egress, and RAM ring commits | Keeps inter-domain transfers deterministic across MPU/non-cacheable boundaries |
-| **IDMU** | Inline timing/cadence telemetry (`IAM`, `ΔFR`, `ΔTP`) with configurable tick base | Supplies tamper-resistant cadence metrics and causal ordering without OS jitter |
+| **CRE** | Acceptance filtering, `{{< term tip="Rx Host Buffer 0" >}}RHBUF 0{{< /term >}}` routing triggers, and unicast table dispatch | Absorbs wire-rate bursts before core exposure; anchors inline IDMU taps |
+| **DRE** | Dual-unicast ingress, descriptor-driven {{< term tip="Direct Memory Access" >}}DMA{{< /term >}} egress, and RAM ring commits | Keeps inter-domain transfers deterministic across {{< term tip="Memory Protection Unit" >}}MPU{{< /term >}}/non-cacheable boundaries |
+| **IDMU** | Inline timing/cadence telemetry (`{{< term tip="Inter Arrival Measure" >}}IAM{{< /term >}}`, `{{< term tip="Frame Count Delta" >}}ΔFR{{< /term >}}`,`{{< term tip="Throughput Delta" >}}ΔTP{{< /term >}}`) with configurable tick base | Supplies tamper-resistant cadence metrics and causal ordering without OS jitter |
 
 </div>
 
 ## Bench Test Architecture & Why IDMU Requires Hardware Offload
 
-The bench setup validates the AURIX™ TC4Dx zero-ISR ingress path from two traffic profiles—**CAN filter 0** (`ID 0x5`, ~5 ms periodic with 5x bursts) and **CAN filter 1** (`ID 0x10`, ~10 ms periodic)—into a shared **CRE `RHBUF 0`** routing trigger, across dual unicast lanes (`F0` and `F1`) to **DRE**, and out via autonomous DMA egress into non-cacheable, MPU-protected RAM rings for coalesced RTD drain.
+The bench setup validates the AURIX™ TC4Dx zero-ISR ingress path from two traffic profiles—**CAN filter 0** (`ID 0x5`, ~5 ms periodic with 5x bursts) and **CAN filter 1** (`ID 0x10`, ~10 ms periodic)—into a shared **CRE `RHBUF 0`** routing trigger, across dual unicast lanes (`F0` and `F1`) to **DRE**, and out via autonomous DMA egress into non-cacheable, MPU-protected RAM rings for coalesced {{< term tip="Real-Time Domain" >}}RTD{{< /term >}} drain.
 
 Inline **IDMU** telemetry is only viable in this form because the **CRE** and **DRE** carry the data path without CPU intervention. A software- or interrupt-driven measurement loop alters the very timing it tries to observe: per-frame Rx ISRs introduce handler jitter, cache-maintenance overhead distorts burst spacing, and polling masks short inter-arrival anomalies (`IAM`, `ΔFR`, `ΔTP`). Anchoring IDMU inside the hardware-offloaded path keeps cadence measurement causal and preserves Freedom from Interference (FFI) across the RAM boundary.
 
