@@ -1,70 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="title desc">
-  <title id="title">Functional Safety Limits of Software-Centric OTA Pipelines</title>
-  <desc>High-level diagram showing software OTA processing contending with ASIL-B real-time tasks on a shared CPU.</desc>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="100%" height="100%" style="background:#070B12;font-family:ui-monospace,&#39;Liberation Mono&#39;,&#39;DejaVu Sans Mono&#39;,Consolas,monospace;">
   <defs>
-    <style>
-      .bg { fill: #FAF8F2; }
-      .box-ota { fill: #F2F5F8; stroke: #2B5B84; stroke-width: 2; rx: 10; }
-      .box-cpu { fill: #FFFFFF; stroke: #8E897E; stroke-width: 2; rx: 12; }
-      .box-safety { fill: #EEF4F0; stroke: #2E6F40; stroke-width: 2; rx: 10; }
-      .tag-warn { fill: #FBEAE4; stroke: #C85A32; stroke-width: 1.75; rx: 8; }
-      .kicker { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #5A5750; letter-spacing: 0.08em; }
-      .heading { font: 700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1D1D1B; }
-      .sub { font: 400 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #5A5750; }
-      .box-title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1D1D1B; }
-      .box-sub { font: 400 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #4A4842; }
-      .warn-txt { font: 600 13.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #B03A1E; }
-      .line-ota { stroke: #2B5B84; stroke-width: 2.5; fill: none; }
-      .line-safety { stroke: #2E6F40; stroke-width: 2.5; fill: none; }
-      .line-warn { stroke: #C85A32; stroke-width: 2.2; stroke-dasharray: 6 4; fill: none; }
-    </style>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#111E33" stop-opacity="0.85" />
+      <stop offset="65%" stop-color="#090F1A" stop-opacity="0.97" />
+      <stop offset="100%" stop-color="#070B12" stop-opacity="1" />
+    </radialGradient>
 
-    <marker id="arr-ota" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2B5B84" />
+    <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="52%" stop-color="#FF758F" />
+      <stop offset="100%" stop-color="#22E5A0" />
+    </linearGradient>
+
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#1E3352" fill-opacity="0.48" />
+    </pattern>
+
+    <linearGradient id="otaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11253E" />
+      <stop offset="100%" stop-color="#0B1525" />
+    </linearGradient>
+    <linearGradient id="cpuGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132234" />
+      <stop offset="100%" stop-color="#0C1420" />
+    </linearGradient>
+    <linearGradient id="contentionGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2B1525" />
+      <stop offset="100%" stop-color="#160F1E" />
+    </linearGradient>
+    <linearGradient id="safetyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#112B2A" />
+      <stop offset="100%" stop-color="#0B191C" />
+    </linearGradient>
+
+    <filter id="glowCyan" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowCoral" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowMint" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#02050A" flood-opacity="0.75" />
+    </filter>
+
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38BDF8" />
     </marker>
-    <marker id="arr-safety" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2E6F40" />
+    <marker id="arrCoral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FF758F" />
     </marker>
-    <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C85A32" />
+    <marker id="arrMint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#22E5A0" />
     </marker>
+
+    <style>
+      .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 2.6px; fill: #22E5A0; }
+      .title { font-size: 27px; font-weight: 700; fill: #F3F7FD; }
+      .subtitle { font-size: 15.5px; fill: #9BB0CC; }
+      .pill-text { font-size: 13.5px; font-weight: 600; fill: #CBE1F5; }
+      .box-title { font-size: 18.5px; font-weight: 700; }
+      .box-body { font-size: 14.5px; fill: #CBD5E1; }
+      .warn-title { font-size: 15.5px; font-weight: 700; fill: #FF758F; }
+      .warn-body { font-size: 14px; fill: #F1D5DE; }
+    </style>
   </defs>
 
-  <rect class="bg" width="1200" height="600" />
+  <rect width="1200" height="630" fill="url(#bgGlow)" />
+  <rect x="24" y="24" width="1152" height="582" rx="16" fill="url(#gridDots)" stroke="#1B304D" stroke-width="1.2" />
+  <rect x="24" y="24" width="1152" height="4" rx="2" fill="url(#topBar)" />
 
-  <!-- Title -->
-  <text x="72" y="72" class="kicker">TAKT RESEARCH LAB</text>
-  <text x="72" y="106" class="heading">Functional Safety Limits of Software-Centric OTA Pipelines</text>
-  <text x="72" y="134" class="sub">Shared host execution creates timing contention between OTA updates and ASIL-B safety functions</text>
+  
+  <text x="58" y="72" class="eyebrow">TAKT RESEARCH LAB</text>
+  <text x="58" y="109" class="title">Functional Safety Limits of Software-Centric OTA Pipelines</text>
+  <text x="58" y="137" class="subtitle">Shared host execution creates timing contention between OTA updates and ASIL-B safety functions</text>
 
-  <!-- Left: Software OTA -->
-  <rect class="box-ota" x="72" y="210" width="290" height="230" />
-  <text x="98" y="255" class="box-title">Software OTA Pipeline</text>
-  <text x="98" y="285" class="box-sub">Packet ingest, protocol</text>
-  <text x="98" y="307" class="box-sub">handling &amp; flash writes</text>
-  <text x="98" y="355" class="box-sub">Burst traffic &amp; interrupts</text>
+  <rect x="910" y="54" width="232" height="32" rx="7" fill="#0E1A2B" stroke="#263D5C" stroke-width="1" />
+  <circle cx="928" cy="70" r="5" fill="#FF758F" filter="url(#glowCoral)" />
+  <text x="942" y="75" class="pill-text">Contention Risk · FuSa</text>
 
-  <!-- Center: Shared Host CPU -->
-  <rect class="box-cpu" x="455" y="190" width="290" height="270" />
-  <text x="481" y="235" class="box-title">Shared Host CPU</text>
-  <text x="481" y="265" class="box-sub">Single compute pool &amp;</text>
-  <text x="481" y="287" class="box-sub">shared memory/bus access</text>
+  
+  <g filter="url(#softShadow)">
+    <rect x="58" y="192" width="286" height="332" rx="14" fill="url(#otaGrad)" stroke="#38BDF8" stroke-width="1.6" />
+    <rect x="58" y="192" width="286" height="332" rx="14" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="6" filter="url(#glowCyan)" />
+    <text x="82" y="236" fill="#7DD3FC" class="box-title">Software OTA Pipeline</text>
+    <line x1="82" y1="254" x2="320" y2="254" stroke="#213B59" stroke-width="1" />
+    <text x="82" y="288" class="box-body">Packet ingest, protocol</text>
+    <text x="82" y="311" class="box-body">handling &amp; flash writes</text>
+    <text x="82" y="388" class="box-body">• Burst traffic &amp; interrupts</text>
+  </g>
 
-  <rect class="tag-warn" x="477" y="330" width="246" height="96" />
-  <text x="495" y="362" class="warn-txt">Timing Contention</text>
-  <text x="495" y="386" class="box-sub">• Interrupt load spikes</text>
-  <text x="495" y="408" class="box-sub">• Real-time deadline risk</text>
+  
+  <line x1="344" y1="330" x2="424" y2="330" stroke="#38BDF8" stroke-width="2.6" filter="url(#glowCyan)" marker-end="url(#arrCyan)" />
+  <line x1="344" y1="418" x2="444" y2="418" stroke="#FF758F" stroke-width="2.3" stroke-dasharray="7,6" filter="url(#glowCoral)" marker-end="url(#arrCoral)" />
 
-  <!-- Right: ASIL-B Safety Tasks -->
-  <rect class="box-safety" x="838" y="210" width="290" height="230" />
-  <text x="864" y="255" class="box-title">ASIL-B Safety Tasks</text>
-  <text x="864" y="285" class="box-sub">Deterministic control &amp;</text>
-  <text x="864" y="307" class="box-sub">safety monitoring</text>
-  <text x="864" y="355" class="box-sub">Bounded latency required</text>
+  
+  <g filter="url(#softShadow)">
+    <rect x="432" y="170" width="336" height="376" rx="14" fill="url(#cpuGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="456" y="214" fill="#E8F1FD" class="box-title">Shared Host CPU</text>
+    <text x="456" y="243" class="box-body">Single compute pool &amp;</text>
+    <text x="456" y="266" class="box-body">shared memory/bus access</text>
 
-  <!-- Arrows -->
-  <path class="line-ota" d="M 362 325 L 447 325" marker-end="url(#arr-ota)" />
-  <path class="line-safety" d="M 745 325 L 830 325" marker-end="url(#arr-safety)" />
-  <path class="line-warn" d="M 362 385 L 470 385" marker-end="url(#arr-warn)" />
+    <rect x="454" y="314" width="292" height="204" rx="11" fill="url(#contentionGrad)" stroke="#FF758F" stroke-width="1.6" />
+    <rect x="454" y="314" width="292" height="204" rx="11" fill="none" stroke="#FF758F" stroke-opacity="0.18" stroke-width="5" filter="url(#glowCoral)" />
+    <circle cx="478" cy="347" r="4.5" fill="#FF758F" filter="url(#glowCoral)" />
+    <text x="492" y="352" class="warn-title">Timing Contention</text>
+    <line x1="474" y1="368" x2="726" y2="368" stroke="#4A2438" stroke-width="1" />
+    <text x="474" y="402" class="warn-body">• Interrupt load spikes</text>
+    <text x="474" y="432" class="warn-body">• Real-time deadline risk</text>
+  </g>
+
+  
+  <line x1="768" y1="330" x2="848" y2="330" stroke="#22E5A0" stroke-width="2.6" filter="url(#glowMint)" marker-end="url(#arrMint)" />
+
+  
+  <g filter="url(#softShadow)">
+    <rect x="856" y="192" width="286" height="332" rx="14" fill="url(#safetyGrad)" stroke="#22E5A0" stroke-width="1.6" />
+    <rect x="856" y="192" width="286" height="332" rx="14" fill="none" stroke="#22E5A0" stroke-opacity="0.18" stroke-width="6" filter="url(#glowMint)" />
+    <text x="880" y="236" fill="#22E5A0" class="box-title">ASIL-B Safety Tasks</text>
+    <line x1="880" y1="254" x2="1118" y2="254" stroke="#1E4140" stroke-width="1" />
+    <text x="880" y="288" class="box-body">Deterministic control &amp;</text>
+    <text x="880" y="311" class="box-body">safety monitoring</text>
+    <text x="880" y="388" class="box-body">• Bounded latency required</text>
+  </g>
 </svg>

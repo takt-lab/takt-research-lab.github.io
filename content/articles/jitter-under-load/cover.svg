@@ -1,237 +1,158 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
-  <title id="title">Part II — Case study: Jitter Under Load</title>
-  <desc id="desc">Minimalist diagram showing how compressed CAN FD bursts erode CPU timing slack, styled for light mode with dark mode adaptation.</desc>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="100%" height="100%" style="background:#070B12;font-family:ui-monospace,&#39;Liberation Mono&#39;,&#39;DejaVu Sans Mono&#39;,Consolas,monospace;">
   <defs>
-    
-    <linearGradient id="top-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284C7" />
-      <stop offset="50%" stop-color="#E11D48" />
-      <stop offset="100%" stop-color="#059669" />
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#111E33" stop-opacity="0.85" />
+      <stop offset="65%" stop-color="#090F1A" stop-opacity="0.97" />
+      <stop offset="100%" stop-color="#070B12" stop-opacity="1" />
+    </radialGradient>
+
+    <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#FF758F" />
+      <stop offset="100%" stop-color="#22E5A0" />
     </linearGradient>
 
-    
-    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FCFBF8" />
-      <stop offset="100%" stop-color="#F6F4EE" />
-    </linearGradient>
-    <pattern id="dots-light" width="32" height="32" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.9" fill="#A8A29E" fill-opacity="0.32" />
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#1E3352" fill-opacity="0.48" />
     </pattern>
 
-    
-    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#111827" />
-      <stop offset="100%" stop-color="#172033" />
+    <linearGradient id="busGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11253E" />
+      <stop offset="100%" stop-color="#0B1525" />
     </linearGradient>
-    <pattern id="dots-dark" width="32" height="32" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.9" fill="#475569" fill-opacity="0.35" />
-    </pattern>
+    <linearGradient id="isrGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#261425" />
+      <stop offset="100%" stop-color="#140F1E" />
+    </linearGradient>
+    <linearGradient id="ffiGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#112B2A" />
+      <stop offset="100%" stop-color="#0B191C" />
+    </linearGradient>
 
-    
-    <marker id="arr-blue-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284C7" />
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowCoral" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowMint" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#02050A" flood-opacity="0.75" />
+    </filter>
+
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38BDF8" />
     </marker>
-    <marker id="arr-green-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    <marker id="arrMint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#22E5A0" />
     </marker>
 
-    
-    <marker id="arr-blue-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8" />
-    </marker>
-    <marker id="arr-green-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34D399" />
-    </marker>
+    <style>
+      .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 2.6px; fill: #22E5A0; }
+      .title { font-size: 32px; font-weight: 700; fill: #F3F7FD; }
+      .subtitle { font-size: 15.5px; fill: #9BB0CC; }
+      .card-title { font-size: 19px; font-weight: 700; }
+      .card-sub { font-size: 13px; font-weight: 600; }
+      .card-foot { font-size: 13.5px; fill: #9BB0CC; }
+      .meta-foot { font-size: 12.5px; font-weight: 600; letter-spacing: 1.2px; fill: #7D93B0; }
+    </style>
   </defs>
 
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-
-    /* Default: Soft Light Mode */
-    .canvas-bg { fill: url(#bg-light); }
-    .canvas-dots { fill: url(#dots-light); }
-    .kicker { fill: #78716C; }
-    .title-text { fill: #1C1917; }
-    .subtitle-text { fill: #57534E; }
-    .footer-text { fill: #78716C; }
-
-    .card-blue { fill: #FFFFFF; stroke: #CBD5E1; }
-    .card-red { fill: #FFFFFF; stroke: #E7D5D8; }
-    .card-green { fill: #FFFFFF; stroke: #D1DDD6; }
-
-    .card-title { fill: #1C1917; }
-    .card-caption { fill: #78716C; }
-    .sub-blue { fill: #0369A1; }
-    .sub-red { fill: #BE123C; }
-    .sub-green { fill: #047857; }
-
-    .bar-blue-1 { fill: #7DD3FC; }
-    .bar-blue-2 { fill: #38BDF8; }
-    .bar-blue-3 { fill: #0284C7; }
-    .gap-dash { stroke: #D6D3D1; }
-
-    .jitter-base { stroke: #E7E5E4; }
-    .jitter-box-b { fill: #F0F9FF; stroke: #0284C7; }
-    .jitter-line-b { stroke: #0284C7; }
-    .jitter-tail { stroke: #FDA4AF; }
-    .jitter-box-r { fill: #FFF1F2; stroke: #E11D48; }
-    .jitter-dot-1 { fill: #FB7185; }
-    .jitter-dot-2 { fill: #E11D48; }
-    .jitter-dot-3 { fill: #9F1239; }
-    .pulse-wave { stroke: #E11D48; }
-
-    .track-bg { fill: #F5F5F4; }
-    .slack-ok { fill: #10B981; }
-    .slack-cut { fill: #34D399; }
-    .slack-loss { fill: #FDA4AF; }
-
-    .conn-blue { stroke: #0284C7; marker-end: url(#arr-blue-l); }
-    .conn-green { stroke: #059669; marker-end: url(#arr-green-l); }
-
-    /* Dark Mode Overrides */
-    @media (prefers-color-scheme: dark) {
-      .canvas-bg { fill: url(#bg-dark); }
-      .canvas-dots { fill: url(#dots-dark); }
-      .kicker { fill: #94A3B8; }
-      .title-text { fill: #F8FAFC; }
-      .subtitle-text { fill: #94A3B8; }
-      .footer-text { fill: #94A3B8; }
-
-      .card-blue { fill: #172236; stroke: #2B4C73; }
-      .card-red { fill: #1E1A24; stroke: #6B3644; }
-      .card-green { fill: #142623; stroke: #25594B; }
-
-      .card-title { fill: #F1F5F9; }
-      .card-caption { fill: #94A3B8; }
-      .sub-blue { fill: #38BDF8; }
-      .sub-red { fill: #FDA4AF; }
-      .sub-green { fill: #34D399; }
-
-      .bar-blue-1 { fill: #2563EB; }
-      .bar-blue-2 { fill: #0EA5E9; }
-      .bar-blue-3 { fill: #38BDF8; }
-      .gap-dash { stroke: #475569; }
-
-      .jitter-base { stroke: #334155; }
-      .jitter-box-b { fill: #1D4ED8; fill-opacity: 0.25; stroke: #38BDF8; }
-      .jitter-line-b { stroke: #38BDF8; }
-      .jitter-tail { stroke: #F87171; }
-      .jitter-box-r { fill: #BE123C; fill-opacity: 0.25; stroke: #F87171; }
-      .jitter-dot-1 { fill: #FCA5A5; }
-      .jitter-dot-2 { fill: #F87171; }
-      .jitter-dot-3 { fill: #EF4444; }
-      .pulse-wave { stroke: #F87171; }
-
-      .track-bg { fill: #0F172A; }
-      .slack-ok { fill: #10B981; }
-      .slack-cut { fill: #34D399; }
-      .slack-loss { fill: #F87171; }
-
-      .conn-blue { stroke: #38BDF8; marker-end: url(#arr-blue-d); }
-      .conn-green { stroke: #34D399; marker-end: url(#arr-green-d); }
-    }
-  </style>
+  <rect width="1200" height="630" fill="url(#bgGlow)" />
+  <rect x="24" y="24" width="1152" height="582" rx="16" fill="url(#gridDots)" stroke="#1B304D" stroke-width="1.2" />
+  <rect x="24" y="24" width="1152" height="4" rx="2" fill="url(#topBar)" />
 
   
-  <rect width="1200" height="630" class="canvas-bg" />
-  <rect width="1200" height="630" class="canvas-dots" />
-  <rect width="1200" height="3.5" fill="url(#top-line)" />
+  <text x="64" y="74" class="eyebrow">TAKT RESEARCH LAB · PART II</text>
+  <text x="64" y="114" class="title">Case study: Jitter Under Load</text>
+  <text x="64" y="143" class="subtitle">Software ISR timing margins from 500K to 1M/8M CAN FD</text>
 
   
-  <g transform="translate(80, 68)">
-    <text x="0" y="0" class="mono kicker" font-size="11.5" font-weight="600" letter-spacing="2.2">
-      TAKT RESEARCH LAB  ·  PART II
-    </text>
-    <text x="0" y="44" class="sans title-text" font-size="38" font-weight="700" letter-spacing="-0.8">
-      Case study: Jitter Under Load
-    </text>
-    <text x="0" y="76" class="sans subtitle-text" font-size="16" font-weight="400">
-      Software ISR timing margins from 500K to 1M/8M CAN FD
-    </text>
+  <g filter="url(#softShadow)">
+    <rect x="64" y="200" width="302" height="318" rx="16" fill="url(#busGrad)" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5" />
+    <rect x="64" y="200" width="302" height="318" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="6" filter="url(#glowCyan)" />
+
+    <text x="92" y="242" fill="#E8F1FD" class="card-title">CAN / CAN FD Bus</text>
+    <text x="92" y="267" fill="#38BDF8" class="card-sub">500K → 1M/8M</text>
+
+    
+    <rect x="92" y="318" width="106" height="12" rx="6" fill="#3B82F6" filter="url(#glowCyan)" />
+    <line x1="206" y1="324" x2="256" y2="324" stroke="#334E6F" stroke-width="2" stroke-dasharray="4,4" />
+    <rect x="264" y="318" width="76" height="12" rx="6" fill="#3B82F6" filter="url(#glowCyan)" />
+
+    
+    <rect x="92" y="356" width="58" height="12" rx="6" fill="#0EA5E9" />
+    <line x1="156" y1="362" x2="180" y2="362" stroke="#334E6F" stroke-width="2" stroke-dasharray="4,4" />
+    <rect x="186" y="356" width="58" height="12" rx="6" fill="#0EA5E9" />
+    <line x1="250" y1="362" x2="274" y2="362" stroke="#334E6F" stroke-width="2" stroke-dasharray="4,4" />
+    <rect x="280" y="356" width="60" height="12" rx="6" fill="#38BDF8" />
+
+    
+    <rect x="92" y="394" width="36" height="12" rx="4" fill="#38BDF8" />
+    <rect x="134" y="394" width="36" height="12" rx="4" fill="#38BDF8" />
+    <rect x="176" y="394" width="36" height="12" rx="4" fill="#0EA5E9" />
+    <rect x="218" y="394" width="36" height="12" rx="4" fill="#0EA5E9" />
+    <rect x="260" y="394" width="36" height="12" rx="4" fill="#38BDF8" />
+    <rect x="302" y="394" width="38" height="12" rx="4" fill="#38BDF8" />
+
+    <text x="92" y="486" class="card-foot">Compressed frame spacing</text>
   </g>
 
   
-  <g transform="translate(80, 208)">
-    <rect x="0" y="0" width="300" height="310" rx="14" stroke-width="1.2" class="card-blue" />
-    <text x="28" y="42" class="sans card-title" font-size="19" font-weight="600">CAN / CAN FD Bus</text>
-    <text x="28" y="66" class="mono sub-blue" font-size="12.5">500K → 1M/8M</text>
+  <g filter="url(#softShadow)">
+    <rect x="449" y="182" width="302" height="354" rx="16" fill="url(#isrGrad)" stroke="#FF758F" stroke-opacity="0.58" stroke-width="1.5" />
+    <rect x="449" y="182" width="302" height="354" rx="16" fill="none" stroke="#FF758F" stroke-opacity="0.16" stroke-width="6" filter="url(#glowCoral)" />
 
-    <g transform="translate(28, 114)">
-      <rect x="0" y="0" width="104" height="12" rx="6" class="bar-blue-1" />
-      <line x1="112" y1="6" x2="156" y2="6" stroke-width="1.5" stroke-dasharray="3,3" class="gap-dash" />
-      <rect x="164" y="0" width="80" height="12" rx="6" class="bar-blue-1" />
+    <text x="477" y="224" fill="#E8F1FD" class="card-title">Per-Frame RX ISR</text>
+    <text x="477" y="249" fill="#FF758F" class="card-sub">Shared Core Contention</text>
 
-      <rect x="0" y="38" width="56" height="12" rx="6" class="bar-blue-2" />
-      <line x1="62" y1="44" x2="84" y2="44" stroke-width="1.5" stroke-dasharray="2,2" class="gap-dash" />
-      <rect x="90" y="38" width="56" height="12" rx="6" class="bar-blue-2" />
-      <line x1="152" y1="44" x2="174" y2="44" stroke-width="1.5" stroke-dasharray="2,2" class="gap-dash" />
-      <rect x="180" y="38" width="64" height="12" rx="6" class="bar-blue-2" />
+    
+    <line x1="477" y1="340" x2="723" y2="340" stroke="#3B253A" stroke-width="2" />
+    <rect x="490" y="325" width="46" height="28" rx="6" fill="#10223A" stroke="#38BDF8" stroke-width="1.8" filter="url(#glowCyan)" />
+    <line x1="513" y1="319" x2="513" y2="359" stroke="#38BDF8" stroke-width="1.8" />
+    <line x1="538" y1="340" x2="564" y2="340" stroke="#FF758F" stroke-width="1.8" stroke-dasharray="4,3" />
+    <rect x="566" y="329" width="64" height="21" rx="5" fill="#221222" stroke="#FF758F" stroke-width="1.8" filter="url(#glowCoral)" />
+    <circle cx="630" cy="340" r="4.5" fill="#FF758F" filter="url(#glowCoral)" />
+    <line x1="636" y1="340" x2="670" y2="340" stroke="#FF758F" stroke-width="1.8" stroke-dasharray="4,3" />
+    <circle cx="674" cy="340" r="4.5" fill="#F43F5E" filter="url(#glowCoral)" />
+    <circle cx="710" cy="340" r="4.5" fill="#FB7185" />
 
-      <rect x="0" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
-      <rect x="42" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
-      <rect x="84" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
-      <rect x="126" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
-      <rect x="168" y="76" width="38" height="12" rx="4" class="bar-blue-3" />
-      <rect x="210" y="76" width="34" height="12" rx="4" class="bar-blue-3" />
-    </g>
+    
+    <polyline points="478,404 510,404 510,382 533,382 533,404 566,404 566,382 596,382 596,404 624,404 624,382 662,382 662,404 722,404" fill="none" stroke="#FF4D6D" stroke-width="2.2" stroke-linejoin="round" filter="url(#glowCoral)" />
 
-    <text x="28" y="274" class="sans card-caption" font-size="13">Compressed frame spacing</text>
+    <text x="477" y="502" class="card-foot">Dispatch shifts &amp; tail jitter</text>
   </g>
 
   
-  <line x1="380" y1="363" x2="442" y2="363" stroke-width="1.6" class="conn-blue" />
+  <g filter="url(#softShadow)">
+    <rect x="834" y="200" width="302" height="318" rx="16" fill="url(#ffiGrad)" stroke="#22E5A0" stroke-opacity="0.6" stroke-width="1.5" />
+    <rect x="834" y="200" width="302" height="318" rx="16" fill="none" stroke="#22E5A0" stroke-opacity="0.16" stroke-width="6" filter="url(#glowMint)" />
 
-  
-  <g transform="translate(450, 194)">
-    <rect x="0" y="0" width="300" height="338" rx="14" stroke-width="1.2" class="card-red" />
-    <text x="28" y="42" class="sans card-title" font-size="19" font-weight="600">Per-Frame RX ISR</text>
-    <text x="28" y="66" class="mono sub-red" font-size="12.5">Shared Core Contention</text>
+    <text x="862" y="242" fill="#E8F1FD" class="card-title">ISO 26262 FFI</text>
+    <text x="862" y="267" fill="#22E5A0" class="card-sub">Timing Margin</text>
 
-    <g transform="translate(28, 118)">
-      <line x1="0" y1="34" x2="244" y2="34" stroke-width="1.5" class="jitter-base" />
-      <rect x="12" y="22" width="46" height="24" rx="5" stroke-width="1.3" class="jitter-box-b" />
-      <line x1="35" y1="16" x2="35" y2="52" stroke-width="1.8" class="jitter-line-b" />
+    
+    <rect x="862" y="328" width="246" height="14" rx="7" fill="#12272A" />
+    <rect x="862" y="328" width="206" height="14" rx="7" fill="#22E5A0" filter="url(#glowMint)" />
 
-      <line x1="58" y1="34" x2="228" y2="34" stroke-width="1.8" stroke-dasharray="4,3" class="jitter-tail" />
-      <rect x="86" y="25" width="64" height="18" rx="4" stroke-width="1.3" class="jitter-box-r" />
-      <circle cx="150" cy="34" r="4.5" class="jitter-dot-1" />
-      <circle cx="194" cy="34" r="4" class="jitter-dot-2" />
-      <circle cx="228" cy="34" r="3.5" class="jitter-dot-3" />
+    
+    <rect x="862" y="376" width="246" height="14" rx="7" fill="#12272A" />
+    <rect x="862" y="376" width="118" height="14" rx="7" fill="#22E5A0" filter="url(#glowMint)" />
+    <rect x="980" y="376" width="94" height="14" rx="7" fill="#FF758F" fill-opacity="0.92" filter="url(#glowCoral)" />
 
-      <polyline points="0,98 32,98 32,76 54,76 54,98 86,98 86,76 116,76 116,98 144,98 144,76 184,76 184,98 244,98" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="pulse-wave" />
-    </g>
-
-    <text x="28" y="302" class="sans card-caption" font-size="13">Dispatch shifts &amp; tail jitter</text>
+    <text x="862" y="486" class="card-foot">Eroded execution slack</text>
   </g>
 
   
-  <line x1="750" y1="363" x2="812" y2="363" stroke-width="1.6" class="conn-green" />
+  <line x1="366" y1="359" x2="442" y2="359" stroke="#38BDF8" stroke-width="2.4" filter="url(#glowCyan)" marker-end="url(#arrCyan)" />
+  <line x1="751" y1="359" x2="827" y2="359" stroke="#22E5A0" stroke-width="2.4" filter="url(#glowMint)" marker-end="url(#arrMint)" />
 
   
-  <g transform="translate(820, 208)">
-    <rect x="0" y="0" width="300" height="310" rx="14" stroke-width="1.2" class="card-green" />
-    <text x="28" y="42" class="sans card-title" font-size="19" font-weight="600">ISO 26262 FFI</text>
-    <text x="28" y="66" class="mono sub-green" font-size="12.5">Timing Margin</text>
-
-    <g transform="translate(28, 122)">
-      <rect x="0" y="0" width="244" height="14" rx="7" class="track-bg" />
-      <rect x="0" y="0" width="206" height="14" rx="7" class="slack-ok" />
-
-      <rect x="0" y="48" width="244" height="14" rx="7" class="track-bg" />
-      <rect x="0" y="48" width="118" height="14" rx="7" class="slack-cut" />
-      <rect x="118" y="48" width="92" height="14" rx="4" class="slack-loss" />
-    </g>
-
-    <text x="28" y="274" class="sans card-caption" font-size="13">Eroded execution slack</text>
-  </g>
-
-  
-  <text x="80" y="592" class="mono footer-text" font-size="11.5" letter-spacing="0.5">
-    AURIX™ TC4Dx  ·  N = 1,000 BURST FRAMES
-  </text>
-  <text x="1120" y="592" text-anchor="end" class="mono footer-text" font-size="11.5" letter-spacing="0.5">
-    taktlab.io
-  </text>
+  <text x="64" y="576" class="meta-foot">AURIX™ TC4Dx · N = 1,000 BURST FRAMES</text>
+  <text x="1136" y="576" text-anchor="end" class="meta-foot">taktlab.io</text>
 </svg>
