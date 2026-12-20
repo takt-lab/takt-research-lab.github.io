@@ -87,7 +87,7 @@ Hardware offload is what makes deterministic security telemetry possible on AURI
 
 ## References
 
-1. **Infineon Technologies AG** — *AURIX™ TC4xx Family Architecture & Hardware Reference Documentation* (CRE, DRE, MCMCAN, and IDMU subsystems; NDA-restricted vendor documentation, non-public).
+1. **Infineon Technologies AG** — *AURIX™ TC4xx Family Architecture & Hardware Reference Documentation* (CRE, DRE, MCMCAN, and IDMU subsystems).
 2. **ISO 26262** — *Road vehicles — Functional safety* (Freedom from Interference, architectural partitioning, and hardware-enforced isolation concepts).
 3. **Takt Research Lab** — *Case study: Jitter Under Load* (`taktlab.io` series context).
 4. **Takt Research Lab** — *Dual-Channel IDMU Bench Capture* (zero-ISR hardware-offloaded capture; `RAW_DUAL_CSV` bench log, 132 raw frames / 128 trimmed at 100 kHz).
